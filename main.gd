@@ -1,5 +1,8 @@
 extends Node2D
 
+var Miss_Range = 0.5
+var Perfect_Range = 0.1
+var OK_Range = 0.3
 var notes = [
 	[2, 7],
 	[3, 8],
@@ -18,12 +21,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	queue_redraw()
-	
 	for i in 4:
 		var lane = notes[i]
 		while not lane.is_empty():
 			var note = lane[0]
-			if note < $Conductor.beat - 0.5:
+			if note < $Conductor.beat - Miss_Range:
+				print("miss")
 				lane.pop_front()
 			else:
 				break
@@ -69,7 +72,13 @@ func _handle_lane_press(lane: int) -> void:
 		return
 	
 	var note = lane_notes[0]
+	var timing = abs($Conductor.beat - note)
 	
-	if abs($Conductor.beat - note) < 0.5:
+	if timing <= Perfect_Range:
+		print("PERFECT")
+		lane_notes.pop_front()
+		score += 3
+	elif timing <= OK_Range:
+		print("OK")
 		lane_notes.pop_front()
 		score += 1
