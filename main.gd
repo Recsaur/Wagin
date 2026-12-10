@@ -1,16 +1,36 @@
 extends Node2D
 
-var Miss_Range = 0.5
-var Perfect_Range = 0.1
-var OK_Range = 0.3
-var notes = [
-	[2, 7],
-	[3, 8],
-	[4, 9],
-	[5, 10]
-]
+const MISS_RANGE = 0.5
+const PERFECT_RANGE = 0.15
+const GOOD_RANGE = 0.25
+const OK_RANGE = 0.4
+
+const RATING_PATH = preload("res://rating_sprite.tscn")
+
+@onready var RatingLabel = $Rating
+@onready var ScoreLabel = $Score
+@onready var ComboLabel = $Combo
 
 var score := 0
+var combos := 0
+#lane, beat, time length
+#var sheet = [
+	#[0,4,0],
+	#[1,5,0],
+	#
+	#
+	#
+	#
+	#[2],
+	#[3]
+#]
+
+var notes = [
+	[4, 5.5, 8, 12, 13.5, 16],
+	[5, 6.5, 13, 14.5],
+	[7, 15,],
+	[7.5, 15.5]
+]
 
 
 # Called when the node enters the scene tree for the first time.
@@ -20,16 +40,20 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+
 	queue_redraw()
 	for i in 4:
 		var lane = notes[i]
 		while not lane.is_empty():
 			var note = lane[0]
-			if note < $Conductor.beat - Miss_Range:
+			if note < $Conductor.beat - MISS_RANGE:
 				print("miss")
+				RatingSpriteSpawn("MISS",i)
 				lane.pop_front()
+				combos = 0
 			else:
 				break
+	ComboLabel.text = str(combos)
 
 
 func _draw() -> void:
@@ -74,11 +98,36 @@ func _handle_lane_press(lane: int) -> void:
 	var note = lane_notes[0]
 	var timing = abs($Conductor.beat - note)
 	
-	if timing <= Perfect_Range:
+	if timing <= PERFECT_RANGE:
 		print("PERFECT")
+		RatingLabel.RatingText("PERFECT")
 		lane_notes.pop_front()
-		score += 3
-	elif timing <= OK_Range:
+		score += 100
+		combos += 1
+	elif timing <= GOOD_RANGE:
+		print("GOOD")
+		RatingLabel.RatingText("GOOD")
+		lane_notes.pop_front()
+		score += 50
+		combos += 1
+	elif timing <= OK_RANGE:
 		print("OK")
+		RatingLabel.RatingText("OK")
 		lane_notes.pop_front()
-		score += 1
+		score += 25
+		combos += 1
+	ScoreLabel.text = str(score)
+
+func RatingSpriteSpawn(Rating,Lane):
+	if Rating == "MISS":
+		var new_rating = RATING_PATH.instantiate()
+		match Lane:
+			0:
+				new_rating.position = Vector2(250,620)
+			1:
+				new_rating.position = Vector2(350,620)
+			2:
+				new_rating.position = Vector2(450,620)
+			3:
+				new_rating.position = Vector2(550,620)
+		add_child(new_rating)

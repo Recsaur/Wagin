@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cbxo10nktifeo"]
+
+[ext_resource type="Texture2D" uid="uid://b3td86peaixqe" path="res://Assets/wagin.png" id="1_extfe"]
+[ext_resource type="Script" uid="uid://bmpjbp7w53pqm" path="res://rating_sprite.gd" id="2_vihs8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vihs8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_extfe")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="RatingSprite" type="AnimatedSprite2D" unique_id=544488399]
+scale = Vector2(0.13706367, 0.13706367)
+sprite_frames = SubResource("SpriteFrames_vihs8")
+script = ExtResource("2_vihs8")

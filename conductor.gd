@@ -1,7 +1,7 @@
 extends AudioStreamPlayer
 
-@export var bpm = 120
-
+@export var bpm = 160
+@export var song_offset_seconds: float = 0.0
 var beat := 0.0
 
 
@@ -12,4 +12,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	beat = get_playback_position() * bpm / 60
+	var song_time := get_playback_position()
+	song_time += AudioServer.get_time_since_last_mix()
+	song_time -= AudioServer.get_output_latency()
+	song_time -= song_offset_seconds
+	beat = song_time * bpm / 60

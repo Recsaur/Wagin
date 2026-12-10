@@ -1,13 +1,42 @@
 [gd_scene format=3 uid="uid://cgsuo5bovvaaf"]
 
 [ext_resource type="Script" uid="uid://cmbe6jihjoaed" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="AudioStream" uid="uid://bkqodbv068llu" path="res://16-Bit Beat Em All _Clement Panchout.wav" id="2_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://duo83wyyapmmh" path="res://MusicTracks/BirdBrain/bb_tr_minusone.wav" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://byk4lyix8duex" path="res://conductor.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bex06u1yqjqed" path="res://rating.gd" id="4_1bvp3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1bvp3"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font_size = 64
 
 [node name="main" type="Node2D" unique_id=1441976586]
 script = ExtResource("1_0xm2m")
 
 [node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=124119800]
 stream = ExtResource("2_1bvp3")
+volume_db = -80.0
 autoplay = true
 script = ExtResource("2_h2yge")
+
+[node name="Rating" type="Label" parent="." unique_id=1133185946]
+offset_left = 729.0
+offset_top = 209.0
+offset_right = 769.0
+offset_bottom = 232.0
+label_settings = SubResource("LabelSettings_1bvp3")
+script = ExtResource("4_1bvp3")
+
+[node name="Score" type="Label" parent="." unique_id=622897552]
+offset_left = 775.0
+offset_top = 587.0
+offset_right = 815.0
+offset_bottom = 610.0
+label_settings = SubResource("LabelSettings_lquwl")
+
+[node name="Combo" type="Label" parent="." unique_id=1737482311]
+offset_left = 775.0
+offset_top = 587.0
+offset_right = 815.0
+offset_bottom = 610.0
